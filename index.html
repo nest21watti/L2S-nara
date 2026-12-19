@@ -110,8 +110,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .reg-mini-btn:active{background:#f1f5f9}
 .reg-mini-btn.danger{border-color:#dc2626;background:#dc2626;color:#fff}
 .reg-mini-btn:disabled{opacity:.45;pointer-events:none}
-.reg-list{max-height:330px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.reg-group{border-radius:10px;overflow:hidden;border:1.5px solid #cbd5e1;border-left-width:5px}
+.reg-list{display:block;max-height:440px;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-bottom:10px}
+.reg-group{border-radius:10px;overflow:hidden;border:1.5px solid #cbd5e1;border-left-width:5px;margin-bottom:8px}
+.reg-group:last-child{margin-bottom:0}
 .reg-group.tone-a{background:#eff6ff;border-color:#93c5fd;border-left-color:#2563eb}
 .reg-group.tone-b{background:#fffbeb;border-color:#fcd34d;border-left-color:#d97706}
 .reg-group-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 7px;font-size:.74rem;font-weight:800}
@@ -121,7 +122,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .reg-group-del{border:1px solid rgba(220,38,38,.45);background:#fff;color:#dc2626;border-radius:6px;padding:3px 7px;font-size:.7rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .reg-group-del:active{background:#fee2e2}
 .reg-group-items{display:flex;flex-direction:column;gap:4px;padding:5px}
-.reg-item{display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;padding:5px 6px}
+.reg-item{display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;padding:5px 6px;flex-shrink:0}
 .reg-item.selected{border-color:#2563eb;background:#f0f9ff}
 .reg-item.dup{border-color:#ef4444;background:#fef2f2}
 .reg-item-chk{width:18px;height:18px;accent-color:#1a73e8;margin:0;flex-shrink:0;cursor:pointer}
@@ -347,7 +348,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-card">
-    <h2 class="modal-title">⚙️ スプレッドシート接続設定 <span style="font-size:.72rem;color:#64748b;font-weight:700;">v2.3</span></h2>
+    <h2 class="modal-title">⚙️ スプレッドシート接続設定 <span style="font-size:.72rem;color:#64748b;font-weight:700;">v2.3.1</span></h2>
     <p class="modal-desc">ご自身のGASウェブアプリURLと、<code>コード.gs</code>に設定した合言葉を入力してください。</p>
     <label class="field-label" for="inputApiUrl">GAS ウェブアプリURL（.../exec）</label>
     <input type="url" id="inputApiUrl" class="modal-input" placeholder="https://script.google.com/macros/s/.../exec">

@@ -104,13 +104,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .progress-bar-wrap{background:#e2e8f0;height:10px;border-radius:999px;overflow:hidden;margin:6px 0 8px}
 .progress-bar-fill{height:100%;width:0%;background:#1a73e8;transition:width .25s}
 .progress-bar-fill.complete{background:#16a34a}
-.reg-list{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
-.reg-item{display:flex;align-items:center;gap:5px;background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;padding:5px 7px}
+.reg-select-bar{display:none;align-items:center;justify-content:space-between;gap:6px;background:#e2e8f0;border-radius:8px;padding:5px 7px;margin-bottom:7px}
+.reg-select-bar.show{display:flex}
+.reg-mini-btn{border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:7px;padding:5px 9px;font-size:.73rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.reg-mini-btn:active{background:#f1f5f9}
+.reg-mini-btn.danger{border-color:#dc2626;background:#dc2626;color:#fff}
+.reg-mini-btn:disabled{opacity:.45;pointer-events:none}
+.reg-list{max-height:330px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.reg-group{border-radius:10px;overflow:hidden;border:1.5px solid #cbd5e1;border-left-width:5px}
+.reg-group.tone-a{background:#eff6ff;border-color:#93c5fd;border-left-color:#2563eb}
+.reg-group.tone-b{background:#fffbeb;border-color:#fcd34d;border-left-color:#d97706}
+.reg-group-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 7px;font-size:.74rem;font-weight:800}
+.reg-group.tone-a .reg-group-head{background:#dbeafe;color:#1e3a8a}
+.reg-group.tone-b .reg-group-head{background:#fef3c7;color:#92400e}
+.reg-group-title{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;min-width:0}
+.reg-group-del{border:1px solid rgba(220,38,38,.45);background:#fff;color:#dc2626;border-radius:6px;padding:3px 7px;font-size:.7rem;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.reg-group-del:active{background:#fee2e2}
+.reg-group-items{display:flex;flex-direction:column;gap:4px;padding:5px}
+.reg-item{display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #cbd5e1;border-radius:8px;padding:5px 6px}
+.reg-item.selected{border-color:#2563eb;background:#f0f9ff}
 .reg-item.dup{border-color:#ef4444;background:#fef2f2}
-.reg-item-no{font-size:.74rem;font-weight:800;color:#64748b;min-width:24px}
-.reg-item-input{flex:1;min-width:0;border:none;background:transparent;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:slashed-zero;font-size:1.12rem;font-weight:800;letter-spacing:.03em;color:#0f172a;outline:none}
-.reg-dup-tag{font-size:.64rem;font-weight:800;color:#b91c1c;background:#fee2e2;padding:2px 5px;border-radius:4px;white-space:nowrap}
-.reg-del-btn{border:none;background:#f1f5f9;color:#64748b;border-radius:6px;padding:4px 7px;font-size:.78rem;font-weight:800;cursor:pointer}
+.reg-item-chk{width:18px;height:18px;accent-color:#1a73e8;margin:0;flex-shrink:0;cursor:pointer}
+.reg-item-no{font-size:.72rem;font-weight:800;color:#64748b;min-width:22px;text-align:right;flex-shrink:0}
+.reg-item-input{flex:1;min-width:0;border:none;background:transparent;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:slashed-zero;font-size:1.04rem;font-weight:800;letter-spacing:.02em;color:#0f172a;outline:none}
+.reg-dup-tag{font-size:.62rem;font-weight:800;color:#b91c1c;background:#fee2e2;padding:2px 4px;border-radius:4px;white-space:nowrap;flex-shrink:0}
+.reg-del-btn{border:none;background:#f1f5f9;color:#64748b;border-radius:6px;padding:4px 7px;font-size:.76rem;font-weight:800;cursor:pointer;flex-shrink:0}
 .ocr-status{font-size:.74rem;font-weight:800;color:#0369a1;margin:2px 0 4px;min-height:1.1em;line-height:1.25}
 .ocr-status.one-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ocr-status:empty{min-height:0;margin:0}
@@ -275,7 +293,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
         <label class="reg-radio-label"><input type="radio" name="regMode" value="append" onchange="toggleRegMode()"> 既存タブに追記</label>
       </div>
       <div id="regNewWrap"><input type="text" id="newTabName" class="reg-input" placeholder="短いタブ名（例：A2、12月A など）"></div>
-      <div id="regAppendWrap" style="display:none;"><select id="appendTabSelect" class="reg-select"></select></div>
+      <div id="regAppendWrap" style="display:none;"><select id="appendTabSelect" class="reg-select" onchange="onAppendTabChange()"></select></div>
     </div>
 
     <div class="reg-box">
@@ -315,6 +333,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
         <button type="button" style="border:none;background:none;color:#dc2626;font-size:.75rem;font-weight:800;cursor:pointer;" onclick="clearRegList()">リストを全消去</button>
       </div>
       <div class="progress-bar-wrap"><div id="regProgressFill" class="progress-bar-fill"></div></div>
+      <div id="regSelectBar" class="reg-select-bar">
+        <button type="button" id="regSelectAllBtn" class="reg-mini-btn" onclick="toggleSelectAllStaged()">全選択</button>
+        <button type="button" id="regDeleteSelectedBtn" class="reg-mini-btn danger" disabled onclick="deleteSelectedStagedCodes()">🗑️ 選択を削除 (0件)</button>
+      </div>
       <div id="regList" class="reg-list">
         <div style="text-align:center;font-size:.78rem;color:#64748b;padding:16px 0;">まだコードがありません。<br>上のカメラボタンから撮影してください。</div>
       </div>
@@ -325,7 +347,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-card">
-    <h2 class="modal-title">⚙️ スプレッドシート接続設定 <span style="font-size:.72rem;color:#64748b;font-weight:700;">v2.2</span></h2>
+    <h2 class="modal-title">⚙️ スプレッドシート接続設定 <span style="font-size:.72rem;color:#64748b;font-weight:700;">v2.3</span></h2>
     <p class="modal-desc">ご自身のGASウェブアプリURLと、<code>コード.gs</code>に設定した合言葉を入力してください。</p>
     <label class="field-label" for="inputApiUrl">GAS ウェブアプリURL（.../exec）</label>
     <input type="url" id="inputApiUrl" class="modal-input" placeholder="https://script.google.com/macros/s/.../exec">
@@ -374,6 +396,7 @@ const STORAGE_KEY_URL='l2s_pro_gas_url';
 const STORAGE_KEY_PASS='l2s_pro_gas_pass';
 const STORAGE_KEY_SHEET_URL='l2s_pro_sheet_url';
 const STORAGE_KEY_SOUND='l2s_pro_sound_on';
+const STORAGE_KEY_APPEND_TAB='l2s_pro_append_tab';
 const BASE_URL="https://store.pokemongo.com/ja/offer-redemption?passcode=";
 const ITEM_HEIGHT=38;
 
@@ -381,7 +404,9 @@ let currentMode='paste';
 let appState={lots:[],allVisibleLotNames:[],ngItems:[],existingCodeMap:{}};
 let activeLotIdx=0,distSelectedIdx=0;
 let ngFilter='active',filteredNgItems=[],ngSelectedIdx=0;
-let stagedCodes=[],liveStream=null,instantStream=null;
+let stagedCodes=[],stagedIdSeq=0,batchSeq=0;
+let savedAppendTab=(localStorage.getItem(STORAGE_KEY_APPEND_TAB)||'').trim();
+let liveStream=null,instantStream=null;
 let isSaving=false,isOcrBusy=false,toastTimers={};
 let soundEnabled=localStorage.getItem(STORAGE_KEY_SOUND)!=='0';
 let audioCtx=null;
@@ -428,6 +453,44 @@ function ensureStreamAlive(stream,videoEl,restartFn){
   if(videoEl&&videoEl.paused){videoEl.play().catch(()=>restartFn());}
 }
 
+function extractPromoCodesFromText(text){
+  if(!text)return[];
+  const normalized=String(text)
+    .replace(/[\uFF01-\uFF5E]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xFEE0))
+    .replace(/\u3000/g,' ');
+
+  const result=[];
+  const seen=new Set();
+  const addCandidate=(rawCode)=>{
+    const upper=String(rawCode||'').toUpperCase();
+    if(upper.length!==13)return;
+    if(!/^[A-Z0-9]{13}$/.test(upper)||!/[A-Z]/.test(upper))return;
+    if(!seen.has(upper)){seen.add(upper);result.push(upper);}
+  };
+
+  const tokens=normalized.match(/[A-Za-z0-9]+/g)||[];
+  tokens.forEach(token=>{
+    if(token.length!==13)return;
+    const isAllUpper=/^[A-Z0-9]{13}$/.test(token);
+    const hasLetterAndDigit=/[A-Za-z]/.test(token)&&/[0-9]/.test(token);
+    if(isAllUpper||hasLetterAndDigit)addCandidate(token);
+  });
+
+  const lines=normalized.split(/\r?\n/);
+  lines.forEach(line=>{
+    const trimmed=line.trim();
+    if(!trimmed||!/\s/.test(trimmed))return;
+    if(/^[A-Z0-9 ]+$/.test(trimmed)){
+      const parts=trimmed.split(/\s+/);
+      if(parts.length>=2&&parts.length<=4){
+        const joined=parts.join('');
+        if(joined.length===13&&/[A-Z]/.test(joined))addCandidate(joined);
+      }
+    }
+  });
+  return result;
+}
+
 function encodeRestoreToken(url,pass){
   const bytes=new TextEncoder().encode(JSON.stringify({u:url,p:pass}));
   let bin='';
@@ -458,6 +521,8 @@ function restoreConfigFromHash(){
   const wasMissing=!prev.url||!prev.pass||prev.url!==parsed.url||prev.pass!==parsed.pass;
   if(prev.url!==parsed.url){
     localStorage.removeItem(STORAGE_KEY_SHEET_URL);
+    localStorage.removeItem(STORAGE_KEY_APPEND_TAB);
+    savedAppendTab='';
   }
   localStorage.setItem(STORAGE_KEY_URL,parsed.url);
   localStorage.setItem(STORAGE_KEY_PASS,parsed.pass);
@@ -607,6 +672,8 @@ async function saveAndTestSettings(){
     const data=await callGasApi({action:'getState'},url,pass);
     if(prevUrl&&prevUrl!==url){
       localStorage.removeItem(STORAGE_KEY_SHEET_URL);
+      localStorage.removeItem(STORAGE_KEY_APPEND_TAB);
+      savedAppendTab='';
     }
     localStorage.setItem(STORAGE_KEY_URL,url);
     localStorage.setItem(STORAGE_KEY_PASS,pass);
@@ -623,6 +690,8 @@ function clearSavedSettings(){
   localStorage.removeItem(STORAGE_KEY_URL);
   localStorage.removeItem(STORAGE_KEY_PASS);
   localStorage.removeItem(STORAGE_KEY_SHEET_URL);
+  localStorage.removeItem(STORAGE_KEY_APPEND_TAB);
+  savedAppendTab='';
   history.replaceState(null,'',window.location.href.split('#')[0]);
   document.getElementById('inputApiUrl').value='';document.getElementById('inputApiPass').value='';
   markNeedsSetup(true);updateSheetEditBoxVisibility();updateBackupBoxVisibility();setSettingsMsg('接続設定を削除しました。',true);
@@ -653,14 +722,14 @@ async function loadAppState(keepLotName){
     if(err.authError){markNeedsSetup(true);openSettingsModal(err.message);}
   }
 }
-function applyLoadedAppState(data,prevLotName){
+function applyLoadedAppState(data,prevLotName,preferredAppendTab){
   appState=data;
   if(data&&typeof data.sheetUrl==='string'&&data.sheetUrl.trim()){
     localStorage.setItem(STORAGE_KEY_SHEET_URL,data.sheetUrl.trim());
   }
   updateSheetEditBoxVisibility();
   if(prevLotName){const idx=appState.lots.findIndex(l=>l.name===prevLotName);activeLotIdx=idx>=0?idx:0;}else{activeLotIdx=0;}
-  renderLotButtons();selectLot(activeLotIdx,true);renderNgTabBadge();refreshNgListUI(true);refreshAppendTabOptions();renderRegList();
+  renderLotButtons();selectLot(activeLotIdx,true);renderNgTabBadge();refreshNgListUI(true);refreshAppendTabOptions(preferredAppendTab);renderRegList(false);
 }
 
 function switchMode(mode){
@@ -876,9 +945,30 @@ function toggleRegMode(){
   document.getElementById('regNewWrap').style.display=mode==='new'?'block':'none';
   document.getElementById('regAppendWrap').style.display=mode==='append'?'block':'none';
 }
-function refreshAppendTabOptions(){
-  const sel=document.getElementById('appendTabSelect'),names=appState.allVisibleLotNames||[];
-  sel.innerHTML=names.length===0?'<option value="">既存タブがありません</option>':names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+function onAppendTabChange(){
+  const sel=document.getElementById('appendTabSelect');
+  savedAppendTab=(sel&&sel.value)?sel.value:'';
+  if(savedAppendTab)localStorage.setItem(STORAGE_KEY_APPEND_TAB,savedAppendTab);
+  else localStorage.removeItem(STORAGE_KEY_APPEND_TAB);
+}
+function refreshAppendTabOptions(preferredTab){
+  const sel=document.getElementById('appendTabSelect');
+  const names=appState.allVisibleLotNames||[];
+  const target=preferredTab||sel.value||savedAppendTab||(localStorage.getItem(STORAGE_KEY_APPEND_TAB)||'').trim();
+  if(names.length===0){
+    sel.innerHTML='<option value="">既存タブがありません</option>';
+    return;
+  }
+  sel.innerHTML=names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+  if(target&&names.includes(target)){
+    sel.value=target;
+    savedAppendTab=target;
+    localStorage.setItem(STORAGE_KEY_APPEND_TAB,target);
+  }else{
+    sel.value=names[0];
+    savedAppendTab=names[0];
+    localStorage.setItem(STORAGE_KEY_APPEND_TAB,names[0]);
+  }
 }
 async function handleFileSelect(input){
   const files=Array.from(input.files||[]);input.value='';if(files.length===0)return;
@@ -975,49 +1065,167 @@ async function sendImageToOcr(dataUrl){
   const found=res.codes||[];
   if(found.length===0){setOcrStatus('⚠️ 13桁コードが見つかりませんでした。ピントを合わせて撮り直してみてください。');return;}
   playSuccessSound();
-  const {added,skipped}=addStagedCodes(found);
+  const {added,skipped}=addStagedCodes(found,'📷撮影');
   setOcrStatus(`✓ ${found.length}件検出 → 新規追加 ${added}件`+(skipped>0?`（リスト内重複 ${skipped}件スキップ）`:''));
 }
 function extractFromBulkText(){
   const text=document.getElementById('bulkPasteText').value||'';
-  const valid=(text.toUpperCase().match(/\b[A-Z0-9]{13}\b/g)||[]).filter(t=>/[A-Z]/.test(t)&&/[0-9]/.test(t));
-  if(valid.length===0){setOcrStatus('⚠️ テキスト内に13桁の英数字コードが見つかりませんでした。');return;}
+  const valid=extractPromoCodesFromText(text);
+  if(valid.length===0){setOcrStatus('⚠️ テキスト内に13桁のコードが見つかりませんでした。');return;}
   playSuccessSound();
-  const {added,skipped}=addStagedCodes(valid);
+  const {added,skipped}=addStagedCodes(valid,'📋テキスト');
   document.getElementById('bulkPasteText').value='';
   setOcrStatus(`✓ テキストから ${added}件追加`+(skipped>0?`（重複 ${skipped}件スキップ）`:''));
 }
-function addStagedCodes(codes){
-  let added=0,skipped=0;const set=new Set(stagedCodes);
-  codes.forEach(c=>{const norm=String(c||'').trim().toUpperCase();if(!norm)return;if(set.has(norm))skipped++;else{set.add(norm);stagedCodes.push(norm);added++;}});
-  renderRegList();return{added,skipped};
+function addStagedCodes(codes,sourceLabel){
+  let added=0,skipped=0;
+  const set=new Set(stagedCodes.map(it=>it.code));
+  const toAdd=[];
+  codes.forEach(c=>{
+    const norm=String(c||'').trim().toUpperCase();
+    if(!norm)return;
+    if(set.has(norm)){skipped++;}
+    else{set.add(norm);toAdd.push(norm);added++;}
+  });
+  if(toAdd.length>0){
+    const currentBatch=++batchSeq;
+    const src=sourceLabel||'📷撮影';
+    toAdd.forEach(code=>{
+      stagedCodes.push({id:++stagedIdSeq,code:code,batchId:currentBatch,source:src,selected:false});
+    });
+  }
+  renderRegList(toAdd.length>0);
+  return{added,skipped};
 }
-function renderRegList(){
-  const listEl=document.getElementById('regList'),count=stagedCodes.length;
+function renderRegList(scrollToBottom){
+  const listEl=document.getElementById('regList');
+  const prevScrollTop=listEl.scrollTop;
+  const count=stagedCodes.length;
   document.getElementById('regCountLabel').textContent=`${count} / 50 枚`;
   const fill=document.getElementById('regProgressFill');
   fill.style.width=Math.min(100,Math.round((count/50)*100))+'%';
   fill.classList.toggle('complete',count===50);
-  if(count===0){listEl.innerHTML='<div style="text-align:center;font-size:.78rem;color:#64748b;padding:16px 0;">まだコードがありません。<br>上のカメラボタンから撮影してください。</div>';return;}
+
+  const selectBar=document.getElementById('regSelectBar');
+  const selectAllBtn=document.getElementById('regSelectAllBtn');
+  const delSelBtn=document.getElementById('regDeleteSelectedBtn');
+  const selectedCount=stagedCodes.filter(it=>it.selected).length;
+  selectBar.classList.toggle('show',count>0);
+  selectAllBtn.textContent=(count>0&&selectedCount===count)?'全解除':'全選択';
+  delSelBtn.textContent=`🗑️ 選択を削除 (${selectedCount}件)`;
+  delSelBtn.disabled=(selectedCount===0);
+
+  if(count===0){
+    listEl.innerHTML='<div style="text-align:center;font-size:.78rem;color:#64748b;padding:16px 0;">まだコードがありません。<br>上のカメラボタンから撮影してください。</div>';
+    return;
+  }
+
   const sheetMap=appState.existingCodeMap||{};
-  listEl.innerHTML=stagedCodes.map((code,idx)=>{
-    const dupTab=sheetMap[code],dupCls=dupTab?' dup':'',dupTag=dupTab?`<span class="reg-dup-tag">⚠️${escapeHtml(dupTab)}と重複</span>`:'';
-    return `<div class="reg-item${dupCls}"><span class="reg-item-no">${idx+1}.</span><input type="text" class="reg-item-input" value="${escapeHtml(code)}" onchange="editStagedCode(${idx},this.value)">${dupTag}<button type="button" class="reg-del-btn" onclick="deleteStagedCode(${idx})">✕</button></div>`;
+  const inListCounts={};
+  stagedCodes.forEach(it=>{inListCounts[it.code]=(inListCounts[it.code]||0)+1;});
+
+  const groups=[];
+  const groupMap=new Map();
+  stagedCodes.forEach(it=>{
+    let g=groupMap.get(it.batchId);
+    if(!g){
+      g={batchId:it.batchId,source:it.source||'📷撮影',items:[]};
+      groupMap.set(it.batchId,g);
+      groups.push(g);
+    }
+    g.items.push(it);
+  });
+
+  let globalNo=0;
+  listEl.innerHTML=groups.map((g,gIdx)=>{
+    const toneCls=(gIdx%2===0)?'tone-a':'tone-b';
+    const allGroupSelected=g.items.every(it=>it.selected);
+    const groupNo=gIdx+1;
+    const rowsHtml=g.items.map(it=>{
+      globalNo++;
+      const dupTab=sheetMap[it.code];
+      const isInListDup=!dupTab&&inListCounts[it.code]>1;
+      const dupCls=(dupTab||isInListDup)?' dup':'';
+      const selCls=it.selected?' selected':'';
+      const dupTag=dupTab
+        ?`<span class="reg-dup-tag">⚠️${escapeHtml(dupTab)}と重複</span>`
+        :(isInListDup?'<span class="reg-dup-tag">⚠️リスト重複</span>':'');
+      return `<div class="reg-item${selCls}${dupCls}"><input type="checkbox" class="reg-item-chk" ${it.selected?'checked':''} onchange="toggleSelectStagedItem(${it.id},this.checked)"><span class="reg-item-no">${globalNo}.</span><input type="text" class="reg-item-input" value="${escapeHtml(it.code)}" onchange="editStagedCode(${it.id},this.value)">${dupTag}<button type="button" class="reg-del-btn" onclick="deleteStagedCode(${it.id})">✕</button></div>`;
+    }).join('');
+    return `<div class="reg-group ${toneCls}"><div class="reg-group-head"><label class="reg-group-title"><input type="checkbox" class="reg-item-chk" ${allGroupSelected?'checked':''} onchange="toggleSelectStagedBatch(${g.batchId},this.checked)"><span>${escapeHtml(g.source)} ${groupNo}回目（${g.items.length}件）</span></label><button type="button" class="reg-group-del" onclick="deleteStagedBatch(${g.batchId},${groupNo},${g.items.length})">この回を削除</button></div><div class="reg-group-items">${rowsHtml}</div></div>`;
   }).join('');
+
+  if(scrollToBottom){
+    listEl.scrollTop=listEl.scrollHeight;
+  }else{
+    listEl.scrollTop=prevScrollTop;
+  }
 }
-function editStagedCode(idx,val){stagedCodes[idx]=String(val||'').trim().toUpperCase();renderRegList();}
-function deleteStagedCode(idx){stagedCodes.splice(idx,1);renderRegList();}
-function clearRegList(){if(stagedCodes.length===0)return;if(!confirm('読み取り済みリストをすべて消去しますか？'))return;stagedCodes=[];setOcrStatus('');renderRegList();}
+function editStagedCode(id,val){
+  const item=stagedCodes.find(it=>it.id===id);
+  if(!item)return;
+  item.code=String(val||'').trim().toUpperCase();
+  renderRegList(false);
+}
+function deleteStagedCode(id){
+  stagedCodes=stagedCodes.filter(it=>it.id!==id);
+  if(stagedCodes.length===0)batchSeq=0;
+  renderRegList(false);
+}
+function toggleSelectStagedItem(id,checked){
+  const item=stagedCodes.find(it=>it.id===id);
+  if(!item)return;
+  item.selected=!!checked;
+  renderRegList(false);
+}
+function toggleSelectStagedBatch(batchId,checked){
+  stagedCodes.forEach(it=>{if(it.batchId===batchId)it.selected=!!checked;});
+  renderRegList(false);
+}
+function toggleSelectAllStaged(){
+  if(stagedCodes.length===0)return;
+  const allSelected=stagedCodes.every(it=>it.selected);
+  stagedCodes.forEach(it=>{it.selected=!allSelected;});
+  renderRegList(false);
+}
+function deleteStagedBatch(batchId,groupNo,count){
+  if(!confirm(`${groupNo}回目（${count}件）をまとめて削除しますか？`))return;
+  stagedCodes=stagedCodes.filter(it=>it.batchId!==batchId);
+  if(stagedCodes.length===0)batchSeq=0;
+  renderRegList(false);
+}
+function deleteSelectedStagedCodes(){
+  const selCount=stagedCodes.filter(it=>it.selected).length;
+  if(selCount===0)return;
+  if(!confirm(`選択中の ${selCount}件 をまとめて削除しますか？`))return;
+  stagedCodes=stagedCodes.filter(it=>!it.selected);
+  if(stagedCodes.length===0)batchSeq=0;
+  renderRegList(false);
+}
+function clearRegList(){
+  if(stagedCodes.length===0)return;
+  if(!confirm('読み取り済みリストをすべて消去しますか？'))return;
+  stagedCodes=[];batchSeq=0;setOcrStatus('');renderRegList(false);
+}
 async function submitRegistration(){
   if(stagedCodes.length===0){alert('登録するコードがありません。');return;}
   const mode=document.querySelector('input[name="regMode"]:checked').value;
   const sheetName=mode==='new'?document.getElementById('newTabName').value.trim():document.getElementById('appendTabSelect').value;
   if(!sheetName){alert(mode==='new'?'新しいタブ名を入力してください。':'追記先のタブを選んでください。');return;}
+  const codesToSave=stagedCodes.map(it=>it.code).filter(Boolean);
+  if(codesToSave.length===0){alert('有効なコードがありません。');return;}
+  if(mode==='append'){
+    savedAppendTab=sheetName;
+    localStorage.setItem(STORAGE_KEY_APPEND_TAB,sheetName);
+  }
   const btn=document.getElementById('saveRegBtn');btn.disabled=true;btn.textContent='⏳ シートへ保存中...';
   try{
-    const res=await callGasApi({action:'registerCodes',mode,sheetName,codes:stagedCodes});
-    stagedCodes=[];document.getElementById('newTabName').value='';stopLiveCamera();
-    if(res.appState)applyLoadedAppState(res.appState,res.sheetName);
+    const res=await callGasApi({action:'registerCodes',mode,sheetName,codes:codesToSave});
+    stagedCodes=[];batchSeq=0;document.getElementById('newTabName').value='';stopLiveCamera();
+    if(res.appState){
+      const keepAppendTab=(mode==='append')?res.sheetName:savedAppendTab;
+      applyLoadedAppState(res.appState,res.sheetName,keepAppendTab);
+    }
     playSuccessSound();
     setOcrStatus(`🎉 タブ「${res.sheetName}」に ${res.addedCount}件を登録しました！`);
     alert(`タブ「${res.sheetName}」へ ${res.addedCount} 件の登録が完了しました！`);
@@ -1105,8 +1313,8 @@ function selectInstantCandidate(code){
 function applyInstantCode(code){document.getElementById('scannedText').value=code;renderPasteQR();}
 function onPasteInput(){
   const ta=document.getElementById('scannedText'),raw=ta.value;
-  if(/[\s\n]/.test(raw.trim())){
-    const valid=(raw.toUpperCase().match(/\b[A-Z0-9]{13}\b/g)||[]).filter(t=>/[A-Z]/.test(t)&&/[0-9]/.test(t));
+  if(/[\s\n\uFF01-\uFF5E]/.test(raw.trim())||raw.trim().length>13){
+    const valid=extractPromoCodesFromText(raw);
     if(valid.length>0){
       ta.value=valid[0];renderInstantCandidates(valid,valid[0]);
       setInstantStatus(valid.length>1?`✓ ${valid.length}件抽出（切替可）`:'✓ 13桁コードを自動抽出しました');

@@ -30,8 +30,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .mode-btn.active{background:#1a73e8;border-color:#1a73e8;color:#fff}
 .icon-btn{width:28px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:8px;font-size:.82rem;cursor:pointer;flex-shrink:0;padding:0;display:flex;align-items:center;justify-content:center}
 .icon-btn:active{background:#e2e8f0}
+.icon-btn:disabled{opacity:.72;cursor:default}
 .icon-btn.needs-setup{background:#fef2f2;border-color:#ef4444}
 .icon-btn.muted{background:#f1f5f9;color:#94a3b8}
+.spin-icon{display:inline-block;line-height:1}
+@keyframes spin360{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.icon-btn.spinning .spin-icon{animation:spin360 .85s linear infinite}
 .panel{display:none}
 .panel.active{display:block}
 .lot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px}
@@ -42,18 +46,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .lot-rem{display:block;font-size:.66rem;font-weight:700;opacity:.85;line-height:1.1;margin-top:1px}
 .meta-row{display:flex;justify-content:space-between;align-items:center;font-size:.73rem;font-weight:700;color:#475569;margin-bottom:5px;padding:0 2px}
 .toast-msg{color:#0f766e;font-weight:800;min-height:1.1em}
-.wheel-wrapper{position:relative;height:114px;border-radius:10px;background:#f8fafc;border:2px solid #cbd5e1;overflow:hidden;margin-bottom:8px}
-.wheel-highlight{position:absolute;top:38px;left:0;right:0;height:38px;background:rgba(26,115,232,.10);border-top:2px solid #1a73e8;border-bottom:2px solid #1a73e8;pointer-events:none;z-index:2}
-.wheel-fade-top,.wheel-fade-bottom{position:absolute;left:0;right:0;height:28px;pointer-events:none;z-index:3}
-.wheel-fade-top{top:0;background:linear-gradient(to bottom,rgba(248,250,252,.92),rgba(248,250,252,0))}
-.wheel-fade-bottom{bottom:0;background:linear-gradient(to top,rgba(248,250,252,.92),rgba(248,250,252,0))}
-.wheel-scroll{height:114px;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:relative;z-index:1}
+.wheel-wrapper{position:relative;height:132px;border-radius:10px;background:#f8fafc;border:2px solid #cbd5e1;overflow:hidden;margin-bottom:8px}
+.wheel-highlight{position:absolute;top:44px;left:0;right:0;height:44px;background:rgba(26,115,232,.10);border-top:2px solid #1a73e8;border-bottom:2px solid #1a73e8;pointer-events:none;z-index:2}
+.wheel-fade-top,.wheel-fade-bottom{position:absolute;left:0;right:0;height:18px;pointer-events:none;z-index:3}
+.wheel-fade-top{top:0;background:linear-gradient(to bottom,rgba(248,250,252,.58),rgba(248,250,252,0))}
+.wheel-fade-bottom{bottom:0;background:linear-gradient(to top,rgba(248,250,252,.58),rgba(248,250,252,0))}
+.wheel-scroll{height:132px;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:relative;z-index:1}
 .wheel-scroll::-webkit-scrollbar{display:none}
-.wheel-spacer{height:38px;flex-shrink:0}
-.wheel-item{height:38px;display:flex;align-items:center;justify-content:center;gap:6px;scroll-snap-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:slashed-zero;font-size:1.18rem;font-weight:800;color:#0f172a;letter-spacing:.02em;cursor:pointer;user-select:none;padding:0 6px}
-.wheel-item .item-no{font-size:.7rem;color:#64748b;font-family:sans-serif;min-width:22px;text-align:right;flex-shrink:0}
-.wheel-item .item-origin{font-family:sans-serif;font-size:.66rem;font-weight:800;background:#e0e7ff;color:#3730a3;padding:2px 5px;border-radius:5px;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
-.wheel-item .item-code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wheel-spacer{height:44px;flex-shrink:0}
+.wheel-item{height:44px;display:flex;align-items:center;justify-content:center;gap:6px;scroll-snap-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:slashed-zero;font-size:1.18rem;font-weight:800;color:#0f172a;letter-spacing:.02em;cursor:pointer;user-select:none;padding:0 6px}
+#distWheel .wheel-item{font-size:clamp(1.24rem,5.2vw,1.38rem);letter-spacing:.03em}
+#ngWheel .wheel-item{font-size:clamp(.98rem,4.1vw,1.12rem);letter-spacing:.01em;gap:5px;padding:0 4px}
+.wheel-item .item-no{font-size:.74rem;color:#64748b;font-family:sans-serif;min-width:24px;text-align:right;flex-shrink:0}
+.wheel-item .item-origin{font-family:sans-serif;font-size:.68rem;font-weight:800;background:#e0e7ff;color:#3730a3;padding:2px 6px;border-radius:5px;max-width:114px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+.wheel-item .item-code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .wheel-item .status-badge{font-family:sans-serif;font-size:.66rem;font-weight:900;padding:2px 5px;border-radius:5px;flex-shrink:0;display:none}
 .wheel-item.st-ng1 .status-badge{display:inline-block;background:#fef08a;color:#854d0e;border:1px solid #eab308}
 .wheel-item.st-ng2 .status-badge{display:inline-block;background:#fed7aa;color:#9a3412;border:1px solid #f97316}
@@ -61,7 +67,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 .wheel-item.st-ng3 .item-code,.wheel-item.st-done .item-code{text-decoration:line-through}
 .wheel-item.st-ng3 .status-badge{display:inline-block;background:#fecaca;color:#991b1b}
 .wheel-item.st-done .status-badge{display:inline-block;background:#cbd5e1;color:#475569}
-.wheel-empty{height:114px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.78rem;font-weight:700;color:#64748b;padding:0 12px;line-height:1.45}
+.wheel-empty{height:132px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.78rem;font-weight:700;color:#64748b;padding:0 12px;line-height:1.45}
 .sliders-stack{display:flex;flex-direction:column;gap:7px}
 .slide-track{position:relative;height:44px;border-radius:22px;background:#fee2e2;border:1.5px solid #fca5a5;overflow:hidden;user-select:none;touch-action:none}
 .slide-track.type-ng{background:#fef3c7;border-color:#fcd34d}
@@ -181,6 +187,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 #transferQr{display:inline-flex;padding:7px;background:#fff;border-radius:8px}
 .transfer-warn{font-size:.7rem;color:#b91c1c;font-weight:700;margin-top:6px;line-height:1.35}
 
+/* ===== 全画面共通の更新通知バー（スマホ・PC対応／操作非阻害） ===== */
+.global-toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(14px);z-index:200;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease;background:rgba(15,23,42,.92);color:#fff;font-size:.8rem;font-weight:800;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(255,255,255,.16)}
+.global-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.global-toast.is-loading{background:rgba(29,78,216,.95);border-color:rgba(147,197,253,.45)}
+.global-toast.is-ok{background:rgba(15,118,110,.95);border-color:rgba(94,234,212,.45)}
+.global-toast.is-err{background:rgba(185,28,28,.96);border-color:rgba(252,165,165,.45)}
+
 /* ===== ナイトモード（QRコード本体と白余白は読み取り精度維持のため白固定） ===== */
 body.dark{background:#0b1120;color:#e2e8f0}
 body.dark .container{background:#111827;box-shadow:0 6px 24px rgba(0,0,0,.5);border:1px solid #1f2937}
@@ -203,8 +216,8 @@ body.dark .meta-row{color:#94a3b8}
 body.dark .toast-msg{color:#2dd4bf}
 body.dark .wheel-wrapper{background:#0f172a;border-color:#334155}
 body.dark .wheel-highlight{background:rgba(59,130,246,.18);border-color:#3b82f6}
-body.dark .wheel-fade-top{background:linear-gradient(to bottom,rgba(15,23,42,.95),rgba(15,23,42,0))}
-body.dark .wheel-fade-bottom{background:linear-gradient(to top,rgba(15,23,42,.95),rgba(15,23,42,0))}
+body.dark .wheel-fade-top{background:linear-gradient(to bottom,rgba(15,23,42,.62),rgba(15,23,42,0))}
+body.dark .wheel-fade-bottom{background:linear-gradient(to top,rgba(15,23,42,.62),rgba(15,23,42,0))}
 body.dark .wheel-item{color:#f1f5f9}
 body.dark .wheel-item .item-no{color:#94a3b8}
 body.dark .wheel-item .item-origin{background:#312e81;color:#c7d2fe}
@@ -304,7 +317,7 @@ try{if(localStorage.getItem('l2s_pro_theme')==='dark'){document.body.classList.a
     <button type="button" class="mode-btn" id="modeReg" onclick="switchMode('reg')">📥登録</button>
     <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="ナイトモード切替">🌙</button>
     <button type="button" class="icon-btn" id="soundBtn" onclick="toggleSound()" title="効果音オン/オフ">🔊</button>
-    <button type="button" class="icon-btn" onclick="loadAppState()" title="最新データ取得">🔄</button>
+    <button type="button" class="icon-btn" id="refreshBtn" onclick="loadAppState(null,true)" title="最新データ取得"><span class="spin-icon">🔄</span></button>
     <button type="button" class="icon-btn" id="settingsBtn" onclick="openSettingsModal()" title="接続設定">⚙️</button>
   </div>
 
@@ -456,9 +469,11 @@ try{if(localStorage.getItem('l2s_pro_theme')==='dark'){document.body.classList.a
   </div>
 </div>
 
+<div id="globalToast" class="global-toast" role="status" aria-live="polite"></div>
+
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal-card">
-    <h2 class="modal-title">⚙️ スプレッドシート接続設定 <span class="modal-ver">v2.4</span></h2>
+    <h2 class="modal-title">⚙️ スプレッドシート接続設定 <span class="modal-ver">v2.5</span></h2>
     <p class="modal-desc">ご自身のGASウェブアプリURLと、<code>コード.gs</code>に設定した合言葉を入力してください。</p>
     <label class="field-label" for="inputApiUrl">GAS ウェブアプリURL（.../exec）</label>
     <input type="url" id="inputApiUrl" class="modal-input" placeholder="https://script.google.com/macros/s/.../exec">
@@ -510,7 +525,7 @@ const STORAGE_KEY_SOUND='l2s_pro_sound_on';
 const STORAGE_KEY_APPEND_TAB='l2s_pro_append_tab';
 const STORAGE_KEY_THEME='l2s_pro_theme';
 const BASE_URL="https://store.pokemongo.com/ja/offer-redemption?passcode=";
-const ITEM_HEIGHT=38;
+const ITEM_HEIGHT=44;
 
 let currentMode='paste';
 let appState={lots:[],allVisibleLotNames:[],ngItems:[],existingCodeMap:{}};
@@ -519,7 +534,8 @@ let ngFilter='active',filteredNgItems=[],ngSelectedIdx=0;
 let stagedCodes=[],stagedIdSeq=0,batchSeq=0;
 let savedAppendTab=(localStorage.getItem(STORAGE_KEY_APPEND_TAB)||'').trim();
 let liveStream=null,instantStream=null;
-let isSaving=false,isOcrBusy=false,toastTimers={};
+let isSaving=false,isOcrBusy=false,isRefreshing=false,toastTimers={},globalToastTimer=null;
+let wheelStates={};
 let soundEnabled=localStorage.getItem(STORAGE_KEY_SOUND)!=='0';
 let darkMode=localStorage.getItem(STORAGE_KEY_THEME)==='dark';
 let audioCtx=null;
@@ -548,7 +564,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     restoreNoticePending=true;
     setInstantStatus('✓ 設定を自動復元しました');
   }
-  loadAppState();
+  loadAppState(null,false);
   startInstantCamera(true);
 });
 
@@ -566,6 +582,23 @@ function toggleTheme(){
   darkMode=!darkMode;
   localStorage.setItem(STORAGE_KEY_THEME,darkMode?'dark':'light');
   applyThemeUI();
+}
+
+function showGlobalToast(msg,type,autoHideMs){
+  const el=document.getElementById('globalToast');
+  if(!el)return;
+  clearTimeout(globalToastTimer);
+  el.textContent=msg;
+  el.className='global-toast show'+(type?' '+type:'');
+  if(autoHideMs>0){
+    globalToastTimer=setTimeout(()=>{el.classList.remove('show');},autoHideMs);
+  }
+}
+function setRefreshSpinning(flag){
+  const btn=document.getElementById('refreshBtn');
+  if(!btn)return;
+  btn.classList.toggle('spinning',!!flag);
+  btn.disabled=!!flag;
 }
 
 document.addEventListener('visibilitychange',()=>{
@@ -855,19 +888,31 @@ async function callGasApi(payload,overrideUrl,overridePass){
   if(!json.ok){const err=new Error(json.error||'通信エラー');err.authError=!!json.authError;throw err;}
   return json.data;
 }
-async function loadAppState(keepLotName){
+async function loadAppState(keepLotName,isManual){
+  if(isRefreshing)return;
   const {url,pass}=getSavedConfig();
   if(!url||!pass){openSettingsModal('まずはGASのURLと合言葉を設定してください。');return;}
-  showToast('distToast','読み込み中...');showToast('ngToast','読み込み中...');
+  isRefreshing=true;
+  setRefreshSpinning(true);
+  showToast('distToast','更新中...');
+  showToast('ngToast','更新中...');
+  showGlobalToast(isManual?'🔄 最新データを取得中...':'🔄 データを読み込み中...','is-loading',0);
   try{
     const prevLotName=keepLotName||(appState.lots[activeLotIdx]?appState.lots[activeLotIdx].name:null);
     const data=await callGasApi({action:'getState'});
     applyLoadedAppState(data,prevLotName);
-    showToast('distToast','✓ 最新取得済',1500);showToast('ngToast','',0);
+    showToast('distToast','✓ 更新完了',1800);
+    showToast('ngToast','✓ 更新完了',1800);
+    showGlobalToast(isManual?'✓ 更新完了':'✓ 読み込み完了','is-ok',1800);
   }catch(err){
     document.getElementById('distWheel').innerHTML='<div class="wheel-empty">読み込み失敗：<br>'+escapeHtml(err.message)+'</div>';
     showToast('distToast','エラー',2500);
+    showToast('ngToast','エラー',2500);
+    showGlobalToast('⚠️ 更新に失敗しました','is-err',3200);
     if(err.authError){markNeedsSetup(true);openSettingsModal(err.message);}
+  }finally{
+    isRefreshing=false;
+    setRefreshSpinning(false);
   }
 }
 function applyLoadedAppState(data,prevLotName,preferredAppendTab){
@@ -937,6 +982,7 @@ function selectLot(idx,jumpToFirstAvailable){
     if(target<0)target=lot.items.findIndex(it=>it.status==='NG1'||it.status==='NG2');
     distSelectedIdx=target>=0?target:0;
   }else{distSelectedIdx=Math.min(distSelectedIdx,lot.items.length-1);}
+  if(wheelStates.distWheel){clearTimeout(wheelStates.distWheel.timer);wheelStates.distWheel.lockUntil=0;}
   wheel.scrollTop=distSelectedIdx*ITEM_HEIGHT;
   updateDistMeta();
   if(currentMode==='dist')renderSelectedDistItem();
@@ -1036,6 +1082,7 @@ function refreshNgListUI(resetPos){
   html+='<div class="wheel-spacer"></div>';
   wheel.innerHTML=html;
   ngSelectedIdx=resetPos?0:Math.min(ngSelectedIdx,filteredNgItems.length-1);
+  if(wheelStates.ngWheel){clearTimeout(wheelStates.ngWheel.timer);wheelStates.ngWheel.lockUntil=0;}
   wheel.scrollTop=ngSelectedIdx*ITEM_HEIGHT;
   if(currentMode==='ng')renderSelectedNgItem();
 }
@@ -1485,17 +1532,35 @@ function clearText(){
 }
 
 function initWheel(elId,onChange){
-  const wheel=document.getElementById(elId);let timer=null;
+  const wheel=document.getElementById(elId);
+  const st={lockUntil:0,timer:null,onChange:onChange};
+  wheelStates[elId]=st;
+  const unlock=()=>{st.lockUntil=0;};
+  wheel.addEventListener('touchstart',unlock,{passive:true});
+  wheel.addEventListener('mousedown',unlock);
+  wheel.addEventListener('wheel',unlock,{passive:true});
   wheel.addEventListener('scroll',()=>{
+    if(Date.now()<st.lockUntil)return;
     onChange(Math.round(wheel.scrollTop/ITEM_HEIGHT));
-    clearTimeout(timer);
-    timer=setTimeout(()=>{
+    clearTimeout(st.timer);
+    st.timer=setTimeout(()=>{
+      if(Date.now()<st.lockUntil)return;
       const snapped=Math.round(wheel.scrollTop/ITEM_HEIGHT)*ITEM_HEIGHT;
       if(Math.abs(wheel.scrollTop-snapped)>1)wheel.scrollTo({top:snapped,behavior:'smooth'});
     },110);
   },{passive:true});
 }
-function scrollWheelTo(elId,idx){document.getElementById(elId).scrollTo({top:idx*ITEM_HEIGHT,behavior:'smooth'});}
+function scrollWheelTo(elId,idx){
+  const wheel=document.getElementById(elId);
+  if(!wheel)return;
+  const st=wheelStates[elId];
+  if(st){
+    clearTimeout(st.timer);
+    st.lockUntil=Date.now()+360;
+    if(typeof st.onChange==='function')st.onChange(idx);
+  }
+  wheel.scrollTo({top:idx*ITEM_HEIGHT,behavior:'smooth'});
+}
 function updateWheelRowUI(wheelId,attrName,idx,status){
   const el=document.querySelector(`#${wheelId} [${attrName}="${idx}"]`);if(!el)return;
   const info=getStatusDisplay(status);el.className='wheel-item '+info.cls;
